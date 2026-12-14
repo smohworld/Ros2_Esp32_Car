@@ -1,7 +1,9 @@
-# 🚗 ROS2 ESP32 RC Car: 자율주행 · 라이다 주차 · YOLO 객체 추종
+# 🚗 ESP32 기반 4륜 RC카 제어 및 ROS2 연동
 
-> **ESP32 + micro-ROS + ROS 2 Nav2 + YOLOv8** 로 만든 저가형 4륜 자율주행 RC카
-> SLAM으로 만든 지도 위에서 **목적지 자율주행 → LiDAR 기반 정밀 주차 → 장난감 탐색·추종**을 하나의 미션으로 수행합니다.
+- ESP32에서 **엔코더 피드백 기반 바퀴별 PID 속도 제어** 및 **PWM 모터 구동** 구현
+- **UART 라이다 데이터 파싱**, **I2C IMU 데이터 수집** 및 **배터리 전압 모니터링** 구현
+- **micro-ROS**를 이용해 센서 데이터와 주행 명령을 ROS2 시스템에 연동
+- PC에서 실행되는 **Nav2·YOLO**와 연계해 **자율주행, 라이다 기반 주차, 객체 추종** 기능 구성
 
 <p align="center">
   <img src="image/ROS2%20RC카.jpg" width="420" alt="ROS2 RC카"/>
@@ -196,7 +198,7 @@ Nav2만으로는 벽에 cm 단위로 붙여 주차하기 어려워서, **LiDAR �
 ## 📁 디렉터리 구조
 
 ```
-ros2-esp32-rccar/
+Ros2_Esp32_Car/
 ├── docs/
 │   └── ARCHITECTURE.md              # 상세 아키텍처 문서
 ├── esp32/                           # ESP32 펌웨어 (Arduino 스케치 2개)
@@ -258,8 +260,8 @@ ros2-esp32-rccar/
 ### 2. 빌드
 ```bash
 mkdir -p ~/pros2_ws/src && cd ~/pros2_ws/src
-git clone https://github.com/UniverseSM/ros2-esp32-rccar.git
-ln -s ros2-esp32-rccar/ros2/pros2_robot .
+git clone https://github.com/smohworld/Ros2_Esp32_Car.git
+ln -s Ros2_Esp32_Car/ros2/pros2_robot .
 cd ~/pros2_ws && rosdep install --from-paths src -y --ignore-src
 colcon build --packages-select pros2_robot && source install/setup.bash
 
